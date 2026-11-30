@@ -39,18 +39,18 @@ public class TestCommand {
 		Point p3 = new Point(30, 30, Color.YELLOW);
 		Point p4 = new Point(40, 40, Color.GREEN);
 
-		Line lin1 = new Line(p1, p2, Color.RED);
-		Line lin2 = new Line(p3, p4, Color.BLACK);
+		Line firstLine = new Line(p1, p2, Color.RED);
+		Line secondLine = new Line(p3, p4, Color.BLACK);
 
-		UpdateLineCmd updateLineCmd = new UpdateLineCmd(lin1, lin2);
+		UpdateLineCmd updateLineCmd = new UpdateLineCmd(firstLine, secondLine);
 
 		updateLineCmd.execute();
 
-		System.out.println(lin1);
+		System.out.println(firstLine);
 
 		p3.setX(100);
 
-		System.out.println(lin1);
+		System.out.println(firstLine);
 
 	}
 

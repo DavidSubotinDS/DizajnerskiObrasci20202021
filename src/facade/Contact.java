@@ -15,7 +15,7 @@ public class Contact {
 	}
 
 	public boolean giveContact() {
-		if (car.getCaKey() == carKey) {
+		if (car.getCarKey() == carKey) {
 			message = "Brmbrmbrmbrm.";
 			return true;
 		}

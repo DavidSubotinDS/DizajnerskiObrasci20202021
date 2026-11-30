@@ -10,7 +10,7 @@ public class Car {
 		return remoteCode;
 	}
 
-	public String getCaKey() {
+	public String getCarKey() {
 		return carKey;
 	}
 

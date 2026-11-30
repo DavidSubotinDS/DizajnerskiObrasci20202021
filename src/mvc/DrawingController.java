@@ -3,7 +3,7 @@ package mvc;
 import java.awt.Color;
 import java.awt.event.MouseEvent;
 
-import composite.SremBanatBacka;
+import composite.ShapeGroup;
 
 public class DrawingController {
 	private DrawingModel model;
@@ -14,20 +14,20 @@ public class DrawingController {
 		this.frame = frame;
 	}
 
-	public void mouseClicked(MouseEvent e) {
-		Point p = new Point(e.getX(), e.getY(), Color.RED);
-		model.add(p);
+	public void mouseClicked(MouseEvent mouseEvent) {
+		Point point = new Point(mouseEvent.getX(), mouseEvent.getY(), Color.RED);
+		model.add(point);
 
-		SremBanatBacka sremBanatBacka = new SremBanatBacka();
-		Point srem = new Point(20, 20, Color.BLUE);
-		Point banat = new Point(30, 20, Color.BLUE);
-		Point backa = new Point(25, 12, Color.BLUE);
+		ShapeGroup shapeGroup = new ShapeGroup();
+		Point firstPoint = new Point(20, 20, Color.BLUE);
+		Point secondPoint = new Point(30, 20, Color.BLUE);
+		Point thirdPoint = new Point(25, 12, Color.BLUE);
 
-		sremBanatBacka.add(srem);
-		sremBanatBacka.add(banat);
-		sremBanatBacka.add(backa);
+		shapeGroup.add(firstPoint);
+		shapeGroup.add(secondPoint);
+		shapeGroup.add(thirdPoint);
 
-		model.add(sremBanatBacka);
+		model.add(shapeGroup);
 
 		frame.repaint();
 	}

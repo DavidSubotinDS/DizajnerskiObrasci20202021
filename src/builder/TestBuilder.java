@@ -3,16 +3,16 @@ package builder;
 public class TestBuilder {
 
 	public static void main(String[] args) {
-		Sandwitch.Builder builder = new Sandwitch.Builder("integralna");
+		Sandwich.Builder builder = new Sandwich.Builder("integralna");
 
 		builder.spread("pavlaka").spread("tzatziki").meat("pecenica").salad("zelena").meat("suvi vrat")
 				.dressing("kecap").spread("urnebes");
 
-		Sandwitch sandwitch = builder.build();
+		Sandwich sandwich = builder.build();
 
-		System.out.println(sandwitch);
+		System.out.println(sandwich);
 
-		Sandwitch sandwitch2 = builder.meat("abc").spread("abc").build();
+		Sandwich secondSandwich = builder.meat("abc").spread("abc").build();
 
 	}
 

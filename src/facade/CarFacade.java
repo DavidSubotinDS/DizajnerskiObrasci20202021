@@ -5,25 +5,25 @@ public class CarFacade {
 
 	private Unlock unlock;
 	private Contact contact;
-	private Wippers wippers;
+	private Wipers wipers;
 	private Radio radio;
 
 	public CarFacade(Car car, int remoteCode, String carKey) {
 		this.car = car;
 		unlock = new Unlock(car, remoteCode);
 		contact = new Contact(car, carKey);
-		wippers = new Wippers(car);
+		wipers = new Wipers(car);
 		radio = new Radio(car);
 	}
 
 	public String startTheCar() {
 		if (unlock.unlockTheCar())
 			if (contact.giveContact()) {
-				wippers.autoStartWippers();
+				wipers.autoStartWipers();
 				radio.autoTurnOnRadio();
 			}
 
-		return unlock.getMessage() + " " + contact.getMessage() + " " + wippers.autoStartWippers() + " "
+		return unlock.getMessage() + " " + contact.getMessage() + " " + wipers.autoStartWipers() + " "
 				+ radio.autoTurnOnRadio();
 	}
 

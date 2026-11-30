@@ -9,12 +9,12 @@ public class DrawingModel {
 		return shapes;
 	}
 
-	public void add(Shape p) {
-		shapes.add(p);
+	public void add(Shape shape) {
+		shapes.add(shape);
 	}
 
-	public void remove(Shape p) {
-		shapes.remove(p);
+	public void remove(Shape shape) {
+		shapes.remove(shape);
 	}
 
 	public Shape get(int index) {
