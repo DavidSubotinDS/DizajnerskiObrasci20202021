@@ -1,12 +1,14 @@
 package mvc;
 
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
 
 public class DrawingModel {
-	private ArrayList<Shape> shapes = new ArrayList<Shape>();
+	private final List<Shape> shapes = new ArrayList<Shape>();
 
-	public ArrayList<Shape> getShapes() {
-		return shapes;
+	public List<Shape> getShapes() {
+		return Collections.unmodifiableList(shapes);
 	}
 
 	public void add(Shape shape) {

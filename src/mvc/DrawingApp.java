@@ -1,18 +1,19 @@
 package mvc;
 
-import javax.swing.JFrame;
+import javax.swing.SwingUtilities;
 
 public class DrawingApp {
 
 	public static void main(String[] args) {
-		DrawingModel model = new DrawingModel();
-		DrawingFrame frame = new DrawingFrame();
-		frame.getView().setModel(model);
-		DrawingController controller = new DrawingController(model, frame);
-		frame.setController(controller);
+		SwingUtilities.invokeLater(DrawingApp::createAndShowGui);
+	}
 
-		frame.setSize(600, 400);
-		frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+	private static void createAndShowGui() {
+		DrawingModel model = new DrawingModel();
+		DrawingView view = new DrawingView(model);
+		DrawingController controller = new DrawingController(model, view);
+		DrawingFrame frame = new DrawingFrame(view, controller);
+
 		frame.setVisible(true);
 	}
 
