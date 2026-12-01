@@ -2,11 +2,11 @@ package abstractFactory;
 
 import methodFactory.Bill;
 
-public class BillManagment {
+public class BillManagement {
 	Bill bill;
 	BillFactory billFactory;
 
-	public BillManagment(BillFactory billFactory) {
+	public BillManagement(BillFactory billFactory) {
 		this.billFactory = billFactory;
 	}
 

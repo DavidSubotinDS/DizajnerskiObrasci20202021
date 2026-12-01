@@ -3,7 +3,7 @@ package builder;
 import java.util.ArrayList;
 import java.util.List;
 
-public class Sandwitch {
+public class Sandwich {
 	private String bread;
 	private List<String> spreads;
 	private List<String> meats;
@@ -11,12 +11,12 @@ public class Sandwitch {
 	private List<String> dressings;
 
 	/*
-	 * public Sandwitch(String bread, String spread, String meat, String salad,
+	 * public Sandwich(String bread, String spread, String meat, String salad,
 	 * String dressing) { this.bread = bread; spreads.add(spread); meats.add(meat);
 	 * salads.add(salad); dressings.add(dressing); }
 	 */
 
-	public Sandwitch(Builder builder) {
+	public Sandwich(Builder builder) {
 		bread = builder.bread;
 		spreads = builder.spreads;
 		meats = builder.meats;
@@ -26,7 +26,7 @@ public class Sandwitch {
 
 	@Override
 	public String toString() {
-		return "Sandwitch [bread=" + bread + ", spreads=" + spreads + ", meats=" + meats + ", salads=" + salads
+		return "Sandwich [bread=" + bread + ", spreads=" + spreads + ", meats=" + meats + ", salads=" + salads
 				+ ", dressings=" + dressings + "]";
 	}
 
@@ -65,8 +65,8 @@ public class Sandwitch {
 			return this;
 		}
 
-		public Sandwitch build() {
-			return new Sandwitch(this);
+		public Sandwich build() {
+			return new Sandwich(this);
 		}
 	}
 }
