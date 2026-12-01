@@ -1,26 +1,31 @@
 package mvc;
 
+import java.awt.Color;
 import java.awt.Graphics;
-import java.util.Iterator;
+import java.util.Objects;
 
 import javax.swing.JPanel;
 
 public class DrawingView extends JPanel {
-	private DrawingModel model = new DrawingModel();
+	private final DrawingModel model;
 
-	public void setModel(DrawingModel model) {
-		this.model = model;
+	public DrawingView(DrawingModel model) {
+		this.model = Objects.requireNonNull(model, "model");
+		setBackground(Color.WHITE);
+		setOpaque(true);
 	}
 
 	@Override
-	public void paint(Graphics g) {
-		super.paint(g);
-		Iterator<Shape> it = model.getShapes().iterator();
-		while (it.hasNext()) {
-			it.next().draw(g);
+	protected void paintComponent(Graphics graphics) {
+		super.paintComponent(graphics);
+		Graphics drawingGraphics = graphics.create();
+		try {
+			for (Shape shape : model.getShapes()) {
+				shape.draw(drawingGraphics);
+			}
+		} finally {
+			drawingGraphics.dispose();
 		}
-		// repaint();
-		// System.out.println(System.currentTimeMillis());
 	}
 
 }
