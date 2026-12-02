@@ -43,9 +43,9 @@ public class Line extends Shape {
 	}
 
 	@Override
-	public void draw(Graphics g) {
-		// TODO Auto-generated method stub
-
+	public void draw(Graphics graphics) {
+		graphics.setColor(color);
+		graphics.drawLine(startPoint.getX(), startPoint.getY(), endPoint.getX(), endPoint.getY());
 	}
 
 	@Override
