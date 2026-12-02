@@ -30,3 +30,15 @@
 | Prototype | Preserve independent copies of shape states. |
 | Strategy | Provide text-log and serialized-drawing storage strategies. |
 | Observer | Update the availability of actions when the selection changes. |
+
+## Drawing Tools
+
+- **Point** (default): one left click adds a red point.
+- **Line**: two left clicks add a red line; the first click alone draws nothing.
+- Switching tools or pressing **Escape** cancels an unfinished line without removing completed shapes.
+  Escape keeps the active tool; clicking the already selected tool keeps the pending start.
+- Right and middle clicks are ignored.
+
+The controller owns tool selection and the pending start; only completed shapes enter the model.
+The view renders the model, and Swing interactions run on the EDT.
+Escape is bound at window level so it also works with toolbar focus.
